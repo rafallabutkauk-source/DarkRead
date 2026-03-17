@@ -7,6 +7,7 @@ Testy do wykonania **jak człowiek** – każdy krok z oczekiwanym rezultatem (o
 ## Przygotowanie
 
 - **Uruchom:** `npm start` → wybierz **Android** (a / emulator lub urządzenie).
+- **W przeglądarce (Chrome):** `npm run web` (albo `npx expo start --web --port 8082`). Otwórz w **już otwartym** Chrome adres `http://localhost:8082` (nie wpisuj w wyszukiwarkę – wpisz w pasku adresu i Enter). Wymaga: `npx expo install react-dom react-native-web` (już w projekcie).
 - **Czysty stan (opcjonalnie):** Wyczyść dane aplikacji lub odinstaluj i zainstaluj ponownie, żeby zobaczyć onboarding od zera.
 
 ---
