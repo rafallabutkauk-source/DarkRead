@@ -6,7 +6,7 @@ Zrób to w **swoim** Chrome, gdzie masz już zalogowany GitHub i Google Play Con
 
 ## Część 1: GitHub – włączenie Pages i URL polityki
 
-1. Otwórz repozytorium DarkRead na GitHubie (np. `https://github.com/TWOJ_LOGIN/DarkRead`).
+1. Otwórz repozytorium DarkRead na GitHubie: https://github.com/rafallabutkauk-source/DarkRead
 2. Upewnij się, że na `main` jest kod z workflow (folder `.github/workflows/deploy-docs.yml`). Jeśli nie – wypchnij zmiany z komputera.
 3. W repo: **Settings** (zakładka u góry).
 4. W lewym menu: **Pages** (pod "Code and automation").
@@ -18,7 +18,7 @@ Zrób to w **swoim** Chrome, gdzie masz już zalogowany GitHub i Google Play Con
    ```
    https://TWOJ_LOGIN.github.io/NAZWA_REPO/privacy-policy.html
    ```
-   Np. `https://jkowalski.github.io/DarkRead/privacy-policy.html`. Ten adres wkleisz w Play Console.
+   Dla tego repo: `https://rafallabutkauk-source.github.io/DarkRead/privacy-policy.html`. Ten adres wkleisz w Play Console.
 
 ---
 
@@ -28,7 +28,7 @@ Zrób to w **swoim** Chrome, gdzie masz już zalogowany GitHub i Google Play Con
 2. Wybierz aplikację (lub utwórz nową, jeśli jeszcze nie ma).
 3. **Policy** (lewym menu) → **App content** (lub **Prywatność** / **Privacy**).
 4. Znajdź pole **Privacy policy** (wymagane):
-   - Wklej URL z GitHub Pages, np. `https://TWOJ_LOGIN.github.io/DarkRead/privacy-policy.html`.
+   - Wklej URL z GitHub Pages: `https://rafallabutkauk-source.github.io/DarkRead/privacy-policy.html`.
    - Zapisz.
 5. **Główna strona aplikacji** / **Store settings** (zależnie od wersji Console):
    - **Kontakt** / **Contact details**: uzupełnij **E-mail** (wymagany) i opcjonalnie **Strona WWW** (może być ten sam link do polityki lub strona produktu).

@@ -11,7 +11,8 @@
     "smoke": "node scripts/smoke-check.js",
     "build:docs": "node scripts/build-docs-for-hosting.js",
     "verify:upload": "node scripts/verify-upload.js",
-    "play:steps": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/pokaz-kroki-play.ps1",
+    "play:steps": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/pokaz-kroki-play.ps1 -RepoOwner rafallabutkauk-source -RepoName DarkRead",
+    "do-play": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/wykonaj-do-play.ps1",
     "build:preview": "eas build --platform android --profile preview",
     "build:production": "eas build --platform android --profile production"
   },
