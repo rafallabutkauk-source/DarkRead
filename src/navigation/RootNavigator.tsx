@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { View, ActivityIndicator, StyleSheet } from 'react-native';
 import { NavigationContainer, useNavigation } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useAppStore } from '../store/useAppStore';
@@ -55,7 +56,13 @@ export function RootNavigator() {
     hydrate().then(() => setReady(true));
   }, [hydrate]);
 
-  if (!ready) return null;
+  if (!ready) {
+    return (
+      <View style={styles.loading}>
+        <ActivityIndicator size="large" color="#c9a227" />
+      </View>
+    );
+  }
 
   const showLegal = onboardingComplete && legalAcceptedAt == null;
 
@@ -77,3 +84,12 @@ export function RootNavigator() {
     </NavigationContainer>
   );
 }
+
+const styles = StyleSheet.create({
+  loading: {
+    flex: 1,
+    backgroundColor: '#09090c',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+});

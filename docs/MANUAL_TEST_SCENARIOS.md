@@ -124,3 +124,12 @@ Testy do wykonania **jak człowiek** – każdy krok z oczekiwanym rezultatem (o
 ---
 
 *Po wykonaniu każdego scenariusza odznacz outcome (OK / FAIL). W razie FAIL opisz: krok, oczekiwanie, faktyczny wynik.*
+
+---
+
+## Raport z testów (web, 2026-03-17)
+
+- **Problem:** Biały ekran na localhost:8082 do momentu hydratacji store (RootNavigator zwracał `null`).
+- **Poprawka:** Dodany widok ładowania (ActivityIndicator na ciemnym tle) zamiast `null` w `src/navigation/RootNavigator.tsx`.
+- **Weryfikacja:** `npm run verify:upload` – PASS (TypeScript, smoke, Expo Doctor).
+- **Do zrobienia ręcznie:** Odśwież http://localhost:8082 w Chrome i przejdź scenariusze 1–10 z tej strony (onboarding → zakładki → eksport).
