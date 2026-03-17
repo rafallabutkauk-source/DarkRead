@@ -9,6 +9,11 @@ dist/
 web-build/
 expo-env.d.ts
 
+# EAS / Play Console secrets and artifacts
+google-play-service-account.json
+*.aab
+*.apk
+
 # Native
 .kotlin/
 *.orig.*

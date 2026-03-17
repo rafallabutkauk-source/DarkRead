@@ -1,0 +1,58 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "expo-web-server",
+      "type": "shell",
+      "command": "node scripts/start-web-with-marker.js",
+      "isBackground": true,
+      "problemMatcher": {
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*DARKREAD_PREVIEW_READY.*",
+          "endsPattern": ".*(error|Error|exited).*"
+        }
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated",
+        "showReuseMessage": false
+      }
+    },
+    {
+      "label": "open-simple-browser",
+      "type": "shell",
+      "command": "echo ${input:openSimpleBrowser}",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "never",
+        "echo": false,
+        "showReuseMessage": false
+      }
+    },
+    {
+      "label": "Live Preview",
+      "dependsOn": ["expo-web-server", "open-simple-browser"],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    },
+    {
+      "label": "Live Preview (auto przy otwarciu folderu)",
+      "dependsOn": ["expo-web-server", "open-simple-browser"],
+      "dependsOrder": "sequence",
+      "runOptions": {
+        "runOn": "folderOpen",
+        "instanceLimit": 1
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "openSimpleBrowser",
+      "type": "command",
+      "command": "simpleBrowser.api.open",
+      "args": ["http://localhost:8081"]
+    }
+  ]
+}

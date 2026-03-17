@@ -1,0 +1,6 @@
+# Dane do uzupełnienia w Play Console i w docs/STORE_LISTING.md
+
+- Adres e-mail (wymagany w Play Console): np. twoj-email@domena.com
+- Strona WWW (opcjonalnie): np. https://twoja-strona.com lub URL do polityki/regulaminu
+
+Po uzupełnieniu wklej te same dane w docs/STORE_LISTING.md w sekcji "Kontakt (dla sklepu)" zamiast "(uzupełnij)".
