@@ -31,7 +31,7 @@
     "@sentry/react-native": "~7.11.0",
     "axios": "^1.7.7",
     "expo": "~55.0.6",
-    "expo-av": "~15.0.1",
+    "expo-av": "~16.0.8",
     "expo-constants": "~55.0.9",
     "expo-document-picker": "~55.0.9",
     "expo-file-system": "~55.0.11",
