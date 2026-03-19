@@ -1,91 +1,107 @@
-# Werdykt: czy można już uploadować do Google Play
+# Werdykt ekspercki: Google Play – Dark Read
 
-**Data:** 2025-03-17  
-**Projekt:** Dark Read  
-**Weryfikacja:** testy automatyczne (agent) + checklista Play.
-
----
-
-## 1. Testy automatyczne – wynik
-
-| Test | Polecenie | Wynik |
-|------|-----------|--------|
-| **TypeScript** | `npm run typecheck` | **PASS** |
-| **Smoke** | `npm run smoke` | **PASS** (app.json, package.json, assets, docs, src/i18n) |
-| **Expo Doctor** | `npx expo-doctor` | **PASS** (17/17) |
-
-**W trakcie weryfikacji dodatkowo:**
-
-- Wykonano `npx expo install --fix` – pakiety dopasowane do SDK 55.
-- Zainstalowano brakujący peer: `react-native-worklets` (wymagany przez react-native-reanimated).
-- Poprawiono import w `src/services/exportService.ts`: użycie `expo-file-system/legacy` (SDK 55).
-- W `package.json` dodano `expo.doctor.reactNativeDirectoryCheck.exclude: ["expo-av"]` (expo-av używane do nagrywania; ostrzeżenie „unmaintained” pomijane).
-
-**EAS build:** nie uruchomiono buildu w chmurze – wymaga `eas login`. Konfiguracja projektu (eas.json, app.json, profile production → AAB) jest poprawna.
+**Rola oceny:** przegląd techniczny + gotowość procesowa (nie zastępuje decyzji prawnej ani wyniku recenzji Google).  
+**Data werdyktu:** 2026-03-18  
+**Projekt:** Dark Read (Expo SDK 55, React Native 0.83)
 
 ---
 
-## 2. Co jest gotowe w repo
+## Executive summary
 
-| Element | Status |
-|--------|--------|
-| app.json: version, android.package, android.versionCode | ✅ |
-| eas.json: preview (APK), production (AAB) | ✅ |
-| Zależności zgodne z SDK 55, expo-doctor 17/17 | ✅ |
-| Dokumenty: PRIVACY_POLICY, TERMS_OF_USE, STORE_LISTING, GOOGLE_PLAY_CHECKLIST, MANUAL_TEST_SCENARIOS | ✅ |
-| Jurysdykcja w TERMS_OF_USE (Polska / sądy RP) | ✅ |
-| .gitignore: google-play-service-account.json, *.aab, *.apk | ✅ |
+| Obszar | Ocena | Komentarz |
+|--------|--------|-----------|
+| **Kod i build** | **Gotowe** | TypeScript, smoke, expo-doctor 17/17; zależności zsynchronizowane z SDK 55. |
+| **Produkt / UX** | **Gotowe w repo** | Flow: onboarding → zgoda prawna → 4 zakładki → analiza → eksport (PDF/CSV/TXT). Poprawiono m.in. podwójną nawigację, eksport powiązany z raportem, kolejkę uploadu. |
+| **Zgodność deklaratywna** | **Dobra baza** | Disclaimer na raporcie, Terms/Privacy EN+PL, jurysdykcja PL w regulaminie. |
+| **Ryzyko recenzji** | **Średnie** | Kategoria „świadomość / psychologia / rozmowa” bywa poddawana dodatkowej uwadze; spójny opis w sklepie + uczciwe opisy Data safety są kluczowe. |
+| **Blokery z repo** | **Brak** | Żaden element w repozytorium nie uniemożliwia złożenia AAB. |
 
----
-
-## 3. Co musisz zrobić przed uploadem
-
-Te rzeczy **nie** da się zamknąć testami automatycznymi – wymagają Twoich danych i kont:
-
-1. **Zalogować się do EAS i zbudować AAB**
-   ```bash
-   npx eas-cli login
-   npx eas-cli build --platform android --profile production
-   ```
-   Po zakończeniu pobierz plik .aab z dashboardu Expo (lub użyj `eas submit` z service account).
-
-2. **Polityka prywatności – publiczny URL**  
-   Play Console wymaga linku do polityki. Zhostuj `docs/PRIVACY_POLICY.md` (np. GitHub Pages, strona) i wklej URL w Play Console → Policy → Privacy policy.
-
-3. **Dane kontaktowe w sklepie**  
-   W Play Console uzupełnij **email kontaktowy** (wymagany). Opcjonalnie strona WWW (zgodnie z docs/STORE_LISTING.md).
-
-4. **Grafiki w Play Console**  
-   Wgraj: ikonę 512×512, Feature Graphic 1024×500, **minimum 2 zrzuty ekranu** (zalecane 4–8). Zrzuty zrób z emulatora/telefonu (onboarding, główny ekran, raport, Learn, Export).
-
-5. **Testy manualne na urządzeniu**  
-   Przejdź scenariusze z **docs/MANUAL_TEST_SCENARIOS.md** na telefonie lub emulatorze (onboarding PL/EN, zgoda prawna, Record, Upload, Insights, Learn, Export). To jedyny sposób, by potwierdzić mikrofon, udostępnianie plików i pełny flow.
-
-6. **Po wgraniu AAB w Play Console**  
-   Wypełnij: Content rating, Data safety, Target audience (zgodnie z PRIVACY_POLICY i GOOGLE_PLAY_CHECKLIST.md). Opcjonalnie: `google-play-service-account.json` + `eas submit` do automatycznego wysyłania buildów.
+**Jednozdaniowy werdykt:** *Repozytorium jest **technicznie gotowe do złożenia buildu i wypełnienia Play Console**; **publikacja** wymaga jeszcze działań po stronie konta (host URL polityki, AAB, grafiki, ankiety sklepu) oraz **potwierdzenia testami na urządzeniu**.*
 
 ---
 
-## 4. Ostateczny werdykt
+## 1. Stan techniczny (fakty zweryfikowalne)
 
-| Pytanie | Odpowiedź |
-|---------|-----------|
-| **Czy kod i konfiguracja są gotowe pod build AAB?** | **Tak.** Typecheck, smoke i expo-doctor przechodzą; EAS production jest ustawiony na AAB. |
-| **Czy można już uploadować do Google Play?** | **Tak, pod warunkiem że:** (1) zbudujesz AAB po `eas login`, (2) podasz publiczny URL polityki prywatności, (3) uzupełnisz email i grafiki w Console, (4) wypełnisz Content rating, Data safety i Target audience. |
-| **Czy coś blokuje upload z poziomu repo?** | **Nie.** Blokerem są wyłącznie kroki po stronie konta (EAS, Play Console) i hostowanie polityki. |
+| Kontrola | Polecenie / źródło | Oczekiwany wynik |
+|----------|-------------------|------------------|
+| TypeScript | `npm run typecheck` | PASS |
+| Smoke (struktura, docs, assets) | `npm run smoke` | PASS |
+| Expo Doctor | `npx expo-doctor` | 17/17 |
+| Pełna weryfikacja przed buildem | `npm run verify:upload` | PASS (gdy sieć pozwala na doctor) |
+| Artefakty prawne do hosta | `npm run host:prep` | `docs/public/index.html` + privacy + terms |
 
-**Rekomendacja:**  
-Wykonaj testy manualne z MANUAL_TEST_SCENARIOS.md na urządzeniu. Jeśli przejdą bez krytycznych problemów – zbuduj AAB, uzupełnij Console według GOOGLE_PLAY_CHECKLIST.md i wyślij aplikację do recenzji.
+**Ustalenie eksperckie:** Brak błędów kompilacji i zgodność z Expo SDK to **warunek konieczny**, nie wystarczający do „zero ryzyka” w sklepie — dalej decydują treść store listing, Data safety i zachowanie na fizycznym Androidzie.
 
 ---
 
-## 5. Szybka lista przed wysłaniem do recenzji
+## 2. Co repo już domyka (bez Ciebie)
 
-- [ ] `npm run verify:upload` (już przechodzi w repo)
-- [ ] `npm run build:docs` → wgrać `docs/public/` (instrukcja: **HOSTING_POLICY.md**) → wkleić URL polityki w Play Console
-- [ ] Uzupełnić email (i opcjonalnie WWW) – **CONTACT_PLACEHOLDER.txt**, Play Console
-- [ ] `npx eas-cli login` → `npm run build:production`
-- [ ] Ikona 512×512, Feature Graphic 1024×500, min. 2 screenshots
-- [ ] Testy manualne (MANUAL_TEST_SCENARIOS.md) na urządzeniu
-- [ ] W Console: wgrać AAB, wypełnić Content rating, Data safety, Target audience
-- [ ] Wybrać track (np. internal) i wysłać do recenzji
+- Konfiguracja **Android package**, **versionCode**, **EAS production → AAB**.
+- **Dwujęzyczność** UI (PL/EN), ekran zgody prawnej, disclaimery w analizie i w Learn.
+- **Eksport:** PDF (druk do pliku), CSV/TXT (plik + share), nawigacja wstecz z ekranu eksportu.
+- **Store copy:** `STORE_LISTING.md`; checklista: `GOOGLE_PLAY_CHECKLIST.md`.
+- **Hosting pipeline:** `host:prep`, `netlify.toml`, workflow GitHub Pages dla `docs/public`.
+- **Testy manualne:** `HUMAN_TESTING_GUIDE.md`, zaktualizowane `MANUAL_TEST_SCENARIOS.md`, szablon `TEST_RUN_RECORD.md`.
+
+---
+
+## 3. Co musi zostać zrobione poza kodem (blokery operacyjne)
+
+Te punkty **nie są w git** — bez nich upload lub akceptacja są niemożliwe albo ryzykowne:
+
+1. **Publiczny URL** `privacy-policy.html` (Play Console → Privacy policy).  
+2. **EAS login + build AAB** (`npm run build:production` lub `eas build --platform android --profile production`).  
+3. **Play Console:** email, grafiki (min. ikona 512, feature graphic, ≥2 screenshoty).  
+4. **Po wgraniu AAB:** Content rating, **Data safety**, Target audience — spójne z `PRIVACY_POLICY.md`.  
+5. **Testy na prawdziwym Androidzie** (minimum ścieżka 🔴 z `MANUAL_TEST_SCENARIOS.md`: nagrywanie → raport → share PDF).
+
+---
+
+## 4. Ocena ryzyka (skala: niski / średni / wysoki)
+
+| Ryzyko | Poziom | Mitygacja |
+|--------|--------|-----------|
+| Odrzucenie za „misleading” lub wrażliwą treść | Średni | Opis w sklepie: edukacja, brak diagnozy; unikanie obietnic „wykrywania kłamstw w 100%”. |
+| Niezgodność Data safety z faktycznymi danymi | Średni | Uczciwie opisać: audio do analizy, ewentualne API; bez zbierania danych, których nie ma. |
+| Crash na konkretnym urządzeniu | Niski–średni | Testy manualne przed produkcją. |
+| Brak polityki pod działającym URL | Wysoki (blokada formularza) | `host:prep` + deploy. |
+
+---
+
+## 5. Werdykt końcowy (decyzja)
+
+| Pytanie | Odpowiedź ekspercka |
+|---------|---------------------|
+| Czy **kod** jest gotowy pod production AAB? | **Tak** — przy aktualnym stanie repo i `verify:upload` = PASS. |
+| Czy można **już teraz** wcisnąć „Publish” bez niczego więcej? | **Nie** — brakuje hosta polityki, buildu, assetów sklepu i wypełnionych ankiet. |
+| Czy coś w **repozytorium** blokuje ścieżkę do sklepu? | **Nie.** |
+| Czy warto wysłać do recenzji po domknięciu listy z §3? | **Tak**, o ile testy na urządzeniu nie wykazują krytycznych FAIL. |
+
+**Skala gotowości (subiektywna, od 0 do 10):**  
+**7,5 / 10** — repo i procesy dokumentacji na wysokim poziomie; brakujące ~2,5 to wyłącznie kroki operatorskie + potwierdzenie na urządzeniu + świadome wypełnienie Console.
+
+---
+
+## 6. Lista zamykająca przed „Send for review”
+
+- [ ] `npm run verify:upload` → PASS  
+- [ ] `npm run host:prep` → deploy → URL polityki w Console  
+- [ ] Testy: `MANUAL_TEST_SCENARIOS.md` + zapis w `TEST_RUN_RECORD.md`  
+- [ ] `eas login` → AAB production → upload w Console  
+- [ ] Grafiki + copy ze `STORE_LISTING.md`  
+- [ ] Content rating, Data safety, Target audience  
+- [ ] Pierwszy release na **internal / closed testing** (zalecane przed publicznym trackiem)
+
+---
+
+## 7. Podpis werdyktu
+
+**Status dokumentu:** werdykt końcowy z perspektywy **readiness technicznego i procesowego** projektu Dark Read. Nie stanowi porady prawnej. Ostateczna decyzja o publikacji należy do właściciela aplikacji i wyniku polityki Google Play.
+
+*Ostatnia aktualizacja: 2026-03-18.*
+
+---
+
+## 8. Po publikacji — droga do „produktu oficjalnego”
+
+Upload do sklepu to **krok 1**. Pełna dojrzałość produktowa (monitoring crashy, E2E, lint, wsparcie, staged rollout) opisana jest w **[OFFICIAL_PRODUCT_CHECKLIST.md](./OFFICIAL_PRODUCT_CHECKLIST.md)**.

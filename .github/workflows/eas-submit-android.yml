@@ -1,0 +1,38 @@
+# Ostatni build AAB → Google Play (track z eas.json submit.production).
+# Sekrety: EXPO_TOKEN, GOOGLE_PLAY_SERVICE_ACCOUNT_JSON (pełny JSON konta usługi)
+name: EAS Submit Android (Play)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Wymagane sekrety
+        run: |
+          test -n "${{ secrets.EXPO_TOKEN }}" || (echo "::error::EXPO_TOKEN" && exit 1)
+          test -n "${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}" || (echo "::error::GOOGLE_PLAY_SERVICE_ACCOUNT_JSON" && exit 1)
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Klucz Play (plik jak w eas.json)
+        env:
+          KEY: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          printf '%s\n' "$KEY" > google-play-service-account.json
+          test -s google-play-service-account.json || (echo "::error::Pusty JSON" && exit 1)
+
+      - run: npm install -g eas-cli@latest
+
+      - name: eas submit --latest
+        run: eas submit --platform android --profile production --latest --non-interactive
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}

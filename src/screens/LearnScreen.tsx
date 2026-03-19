@@ -2,73 +2,172 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
 import { useLanguage } from '../hooks/useLanguage';
 import { tactics } from '../constants/tactics';
-import { BottomNav } from '../components/BottomNav';
-import { colors, fontSizes, spacing } from '../constants/theme';
+import { colors, fontSizes, spacing, borderRadius, TAB_BAR_OFFSET } from '../constants/theme';
 
 const CATEGORIES = ['All', 'Mind Control', 'NLP', 'Body Lang.', 'Covert'];
 
-type Props = { onNav: (tab: string) => void };
-
-export function LearnScreen({ onNav }: Props) {
-  const { t, tStr, lang } = useLanguage();
+export function LearnScreen() {
+  const { t, lang } = useLanguage();
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');
 
   const filtered = tactics.filter((tac) => {
-    const matchSearch = !search || tac.name.toLowerCase().includes(search.toLowerCase()) || tac.namepl.toLowerCase().includes(search.toLowerCase());
+    const matchSearch =
+      !search ||
+      tac.name.toLowerCase().includes(search.toLowerCase()) ||
+      tac.namepl.toLowerCase().includes(search.toLowerCase());
     const matchCat = category === 'All' || tac.category === category;
     return matchSearch && matchCat;
   });
 
   return (
-    <View style={styles.container}>
-      <TextInput style={styles.search} placeholder={t('search')} value={search} onChangeText={setSearch} placeholderTextColor={colors.muted} />
+    <View style={styles.root}>
+      <View style={styles.header}>
+        <Text style={styles.title}>{t('learn')}</Text>
+        <Text style={styles.subtitle}>{t('learnSub')}</Text>
+      </View>
+      <TextInput
+        style={styles.search}
+        placeholder={t('search')}
+        value={search}
+        onChangeText={setSearch}
+        placeholderTextColor={colors.muted}
+      />
       <Text style={styles.sourceNote}>{t('tacticsSourceNote')}</Text>
-      <ScrollView horizontal style={styles.pills} contentContainerStyle={styles.pillsContent}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={styles.pills}
+        contentContainerStyle={styles.pillsContent}
+      >
         {CATEGORIES.map((c) => (
-          <TouchableOpacity key={c} onPress={() => setCategory(c)} style={[styles.pill, category === c && styles.pillActive]}>
-            <Text style={[styles.pillText, category === c && styles.pillTextActive]}>{t(c === 'All' ? 'all' : c === 'Mind Control' ? 'mindControl' : c === 'NLP' ? 'nlp' : c === 'Body Lang.' ? 'bodyLang' : 'covert')}</Text>
+          <TouchableOpacity
+            key={c}
+            onPress={() => setCategory(c)}
+            style={[styles.pill, category === c && styles.pillActive]}
+            activeOpacity={0.8}
+          >
+            <Text style={[styles.pillText, category === c && styles.pillTextActive]}>
+              {t(
+                c === 'All'
+                  ? 'all'
+                  : c === 'Mind Control'
+                    ? 'mindControl'
+                    : c === 'NLP'
+                      ? 'nlp'
+                      : c === 'Body Lang.'
+                        ? 'bodyLang'
+                        : 'covert'
+              )}
+            </Text>
           </TouchableOpacity>
         ))}
       </ScrollView>
-      <ScrollView style={styles.list} contentContainerStyle={styles.listContent}>
+      <ScrollView
+        style={styles.list}
+        contentContainerStyle={styles.listContent}
+        showsVerticalScrollIndicator={false}
+      >
         {filtered.map((tac) => (
           <View key={tac.id} style={styles.row}>
-            <Text style={styles.rowNum}>{tactics.indexOf(tac) + 1}</Text>
+            <View style={styles.rowNumWrap}>
+              <Text style={styles.rowNum}>{tactics.indexOf(tac) + 1}</Text>
+            </View>
             <View style={styles.rowBody}>
               <Text style={styles.rowName}>{lang === 'pl' ? tac.namepl : tac.name}</Text>
               <Text style={styles.rowCat}>{tac.category}</Text>
             </View>
-            <View style={[styles.dangerBadge, tac.danger === 'HIGH' && styles.dangerHigh, tac.danger === 'MED' && styles.dangerMed]}>
-              <Text style={styles.dangerText}>{t(tac.danger.toLowerCase() as 'high' | 'med' | 'low')}</Text>
+            <View
+              style={[
+                styles.dangerBadge,
+                tac.danger === 'HIGH' && styles.dangerHigh,
+                tac.danger === 'MED' && styles.dangerMed,
+              ]}
+            >
+              <Text style={styles.dangerText}>
+                {t(tac.danger.toLowerCase() as 'high' | 'med' | 'low')}
+              </Text>
             </View>
           </View>
         ))}
       </ScrollView>
-      <BottomNav active="learn" onSelect={onNav} t={tStr} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.background },
-  search: { margin: spacing.lg, padding: spacing.md, borderWidth: 1, borderColor: colors.border, borderRadius: 8, color: colors.text },
-  sourceNote: { fontSize: fontSizes.caption, color: colors.muted, marginHorizontal: spacing.lg, marginBottom: spacing.sm },
+  root: { flex: 1, backgroundColor: colors.background },
+  header: { paddingHorizontal: spacing.lg, paddingTop: 0, marginBottom: spacing.sm },
+  title: {
+    fontSize: fontSizes.h2,
+    color: colors.text,
+    fontFamily: 'DMSerifDisplay_400Regular',
+    letterSpacing: -0.5,
+  },
+  subtitle: { fontSize: fontSizes.small, color: colors.textSecondary, marginTop: spacing.xs },
+  search: {
+    marginHorizontal: spacing.lg,
+    marginBottom: spacing.sm,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.md,
+    borderWidth: 1,
+    borderColor: colors.borderStrong,
+    borderRadius: borderRadius.button,
+    color: colors.text,
+    fontSize: fontSizes.body,
+    backgroundColor: colors.surface,
+  },
+  sourceNote: {
+    fontSize: fontSizes.caption,
+    color: colors.muted,
+    marginHorizontal: spacing.lg,
+    marginBottom: spacing.sm,
+  },
   pills: { maxHeight: 44, marginBottom: spacing.sm },
-  pillsContent: { paddingHorizontal: spacing.lg, gap: spacing.sm },
-  pill: { paddingVertical: spacing.sm, paddingHorizontal: spacing.md, borderWidth: 1, borderColor: colors.border, borderRadius: 999 },
-  pillActive: { borderColor: colors.accent },
-  pillText: { fontSize: fontSizes.small, color: colors.muted },
-  pillTextActive: { color: colors.accent },
+  pillsContent: { paddingHorizontal: spacing.lg, gap: spacing.sm, paddingRight: spacing.xl },
+  pill: {
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: borderRadius.pill,
+    backgroundColor: colors.surface,
+  },
+  pillActive: { borderColor: colors.accent, backgroundColor: colors.accentSoft },
+  pillText: { fontSize: fontSizes.small, color: colors.textSecondary },
+  pillTextActive: { color: colors.text, fontWeight: '600' },
   list: { flex: 1 },
-  listContent: { padding: spacing.lg, paddingBottom: 100 },
-  row: { flexDirection: 'row', alignItems: 'center', padding: spacing.md, borderWidth: 1, borderColor: colors.border, borderRadius: 8, marginBottom: spacing.sm },
-  rowNum: { width: 28, fontSize: fontSizes.small, color: colors.muted },
+  listContent: { paddingHorizontal: spacing.lg, paddingBottom: TAB_BAR_OFFSET + spacing.xl },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: spacing.md,
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.card,
+    borderWidth: 1,
+    borderColor: colors.cardBorder,
+    marginBottom: spacing.sm,
+  },
+  rowNumWrap: {
+    width: 32,
+    height: 32,
+    borderRadius: 10,
+    backgroundColor: colors.backgroundMuted,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: spacing.md,
+  },
+  rowNum: { fontSize: fontSizes.small, color: colors.textSecondary, fontWeight: '600' },
   rowBody: { flex: 1 },
-  rowName: { fontSize: fontSizes.body, color: colors.text },
-  rowCat: { fontSize: fontSizes.caption, color: colors.muted },
-  dangerBadge: { paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, backgroundColor: colors.muted },
+  rowName: { fontSize: fontSizes.body, color: colors.text, fontWeight: '500' },
+  rowCat: { fontSize: fontSizes.caption, color: colors.muted, marginTop: 2 },
+  dangerBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 8,
+    backgroundColor: colors.muted,
+  },
   dangerHigh: { backgroundColor: colors.accent },
   dangerMed: { backgroundColor: colors.gold },
-  dangerText: { fontSize: 10, color: colors.background },
+  dangerText: { fontSize: 10, color: '#fffcf7', fontWeight: '700' },
 });

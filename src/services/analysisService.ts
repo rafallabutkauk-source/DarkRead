@@ -36,7 +36,10 @@ export async function analyse(transcript: string, language: 'en' | 'pl'): Promis
 
 function parseAnalysisJson(text: string): AnalysisResult | null {
   try {
-    const jsonStr = text.replace(/```json?\s*/g, '').replace(/```\s*$/g, '').trim();
+    const jsonStr = text
+      .replace(/```json?\s*/g, '')
+      .replace(/```\s*$/g, '')
+      .trim();
     const o = JSON.parse(jsonStr);
     return {
       summary: o.summary ?? '',
@@ -52,9 +55,21 @@ function parseAnalysisJson(text: string): AnalysisResult | null {
 
 function mockAnalyse(_transcript: string, language: 'en' | 'pl'): AnalysisResult {
   return {
-    summary: language === 'pl' ? '[Mock – ustaw EXPO_PUBLIC_ANTHROPIC_API_KEY]' : '[Mock – set EXPO_PUBLIC_ANTHROPIC_API_KEY for real analysis]',
+    summary:
+      language === 'pl'
+        ? '[Mock – ustaw EXPO_PUBLIC_ANTHROPIC_API_KEY]'
+        : '[Mock – set EXPO_PUBLIC_ANTHROPIC_API_KEY for real analysis]',
     riskScore: 42,
-    tactics: [{ name: 'Gaslighting', confidence: 0.7, quote: 'Sample quote', explanation: 'Mock explanation', timestamp: 0, category: 'Mind Control' }],
+    tactics: [
+      {
+        name: 'Gaslighting',
+        confidence: 0.7,
+        quote: 'Sample quote',
+        explanation: 'Mock explanation',
+        timestamp: 0,
+        category: 'Mind Control',
+      },
+    ],
     timeline: [{ time: 0, event: 'Sample event', tag: 'manipulation', severity: 'med' }],
     toneAnalysis: { deception: 0.5, stress: 0.3, confidence: 0.6 },
   };

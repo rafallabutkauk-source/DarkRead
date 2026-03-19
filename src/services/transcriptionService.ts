@@ -2,7 +2,11 @@ import type { TranscriptionResult, Speaker } from '../types';
 
 const OPENAI_API_KEY = process.env.EXPO_PUBLIC_OPENAI_API_KEY;
 
-async function transcribeWithRetry(uri: string, language: 'en' | 'pl', attempt = 1): Promise<TranscriptionResult> {
+async function transcribeWithRetry(
+  uri: string,
+  language: 'en' | 'pl',
+  attempt = 1
+): Promise<TranscriptionResult> {
   const formData = new FormData();
   formData.append('file', { uri, type: 'audio/m4a', name: 'audio.m4a' } as unknown as Blob);
   formData.append('model', 'whisper-1');
@@ -22,7 +26,9 @@ async function transcribeWithRetry(uri: string, language: 'en' | 'pl', attempt =
   const data = await res.json();
   const transcript = typeof data.text === 'string' ? data.text : '';
   const duration = 0;
-  const speakers: Speaker[] = [{ id: '1', label: 'Speaker A', segments: [{ start: 0, end: duration, text: transcript }] }];
+  const speakers: Speaker[] = [
+    { id: '1', label: 'Speaker A', segments: [{ start: 0, end: duration, text: transcript }] },
+  ];
   return { transcript, speakers, duration, language };
 }
 
@@ -40,7 +46,9 @@ export async function transcribe(uri: string, language: 'en' | 'pl'): Promise<Tr
 function mockTranscribe(_uri: string, language: 'en' | 'pl'): Promise<TranscriptionResult> {
   return Promise.resolve({
     transcript: '[Mock transcript – set EXPO_PUBLIC_OPENAI_API_KEY for real Whisper]',
-    speakers: [{ id: '1', label: 'Speaker A', segments: [{ start: 0, end: 30, text: 'Sample text.' }] }],
+    speakers: [
+      { id: '1', label: 'Speaker A', segments: [{ start: 0, end: 30, text: 'Sample text.' }] },
+    ],
     duration: 30,
     language,
   });

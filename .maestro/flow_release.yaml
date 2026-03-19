@@ -1,0 +1,7 @@
+appId: com.darkread.app
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      text: '.*Dark Read.*|.*CONTINUE.*|.*KONTYNUUJ.*'
+    timeout: 30000

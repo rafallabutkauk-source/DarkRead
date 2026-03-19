@@ -25,6 +25,7 @@ type AppState = {
   addToQueue: (item: Omit<FileQueueItem, 'id' | 'status'>) => void;
   updateQueueItem: (id: string, update: Partial<FileQueueItem>) => void;
   addReport: (report: AnalysisReport) => void;
+  removeQueueItem: (id: string) => void;
   incrementAnalysis: () => void;
   upgradeToPro: () => void;
   hydrate: () => Promise<void>;
@@ -75,9 +76,16 @@ export const useAppStore = create<AppState>((set, get) => ({
     set((s) => ({ reports: [report, ...s.reports] }));
   },
 
+  removeQueueItem: (id) => {
+    set((s) => ({ recordingQueue: s.recordingQueue.filter((i) => i.id !== id) }));
+  },
+
   incrementAnalysis: () => {
-    set((s) => ({ analysisCount: s.analysisCount + 1 }));
-    AsyncStorage.setItem(STORAGE_KEYS.analysisCount, String(get().analysisCount + 1));
+    set((s) => {
+      const n = s.analysisCount + 1;
+      AsyncStorage.setItem(STORAGE_KEYS.analysisCount, String(n));
+      return { analysisCount: n };
+    });
   },
 
   upgradeToPro: () => {
@@ -101,6 +109,8 @@ export const useAppStore = create<AppState>((set, get) => ({
         isPro: isPro === 'true',
         analysisCount: parseInt(count || '0', 10),
       });
-    } catch (_) {}
+    } catch {
+      /* ignore hydrate errors */
+    }
   },
 }));

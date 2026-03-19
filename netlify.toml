@@ -1,0 +1,12 @@
+# Jeden klik: połącz repo z Netlify lub: netlify deploy --prod --dir=docs/public
+# (najpierw: npm run build:docs)
+[build]
+  command = "npm run build:docs"
+  publish = "docs/public"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

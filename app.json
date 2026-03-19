@@ -6,11 +6,11 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
-    "primaryColor": "#09090c",
+    "primaryColor": "#07070c",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#09090c"
+      "backgroundColor": "#07070c"
     },
     "ios": {
       "supportsTablet": true,
@@ -20,7 +20,7 @@
       "package": "com.darkread.app",
       "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#09090c",
+        "backgroundColor": "#07070c",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -30,10 +30,15 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
+    "extra": {
+      "privacyPolicyUrl": "https://YOUR_ORG.github.io/DarkRead/privacy-policy.html",
+      "termsUrl": "https://YOUR_ORG.github.io/DarkRead/terms-of-use.html"
+    },
     "plugins": [
       "expo-av",
       "expo-document-picker",
-      "expo-sharing"
+      "expo-sharing",
+      "@sentry/react-native"
     ]
   }
 }

@@ -1,0 +1,88 @@
+# Wgrywa AAB na Google Play (konto wskazane przez sekret) — z release notes z repo.
+# Użycie: Run workflow → podaj URL do AAB (np. z EAS build) albo zostaw puste, jeśli AAB jest w artefakcie z poprzedniego joba w tym samym run.
+# Sekret: GOOGLE_PLAY_SERVICE_ACCOUNT_JSON (pełna treść JSON konta usługi).
+# Package: com.darkread.app (app.json).
+name: Play Store – upload AAB (r0adkll)
+
+on:
+  workflow_dispatch:
+    inputs:
+      aab_download_url:
+        description: 'URL do pobrania AAB (np. z EAS build). Puste = oczekiwany artifact "app-bundle".'
+        required: false
+      track:
+        description: 'Track'
+        required: true
+        default: 'internal'
+        type: choice
+        options:
+          - internal
+          - alpha
+          - beta
+          - production
+      release_name:
+        description: 'Nazwa wydania (opcjonalnie)'
+        required: false
+      status:
+        description: 'Status wydania'
+        required: true
+        default: 'completed'
+        type: choice
+        options:
+          - completed
+          - draft
+          - inProgress
+          - halted
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pobierz AAB z URL
+        if: ${{ inputs.aab_download_url != '' }}
+        run: |
+          mkdir -p build
+          curl -fsSL -o build/app.aab "${{ inputs.aab_download_url }}"
+          test -s build/app.aab || (echo "::error::Pobrany plik pusty lub błąd" && exit 1)
+
+      - name: Udostępnij AAB (z URL)
+        if: ${{ inputs.aab_download_url != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-bundle
+          path: build/app.aab
+
+      - name: Wymagany URL lub artifact
+        if: ${{ inputs.aab_download_url == '' }}
+        run: |
+          echo "::error::Przy ręcznym Run workflow podaj 'aab_download_url' (link do AAB z EAS lub inny). Alternatywnie wywołaj ten workflow po zakończeniu workflowu, który wgrywa artifact 'app-bundle'."
+          exit 1
+
+  upload:
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pobierz AAB
+        uses: actions/download-artifact@v4
+        with:
+          name: app-bundle
+
+      - name: Lista AAB (ścieżka dla r0adkll)
+        run: |
+          ls -la
+          find . -name '*.aab' -type f
+
+      - name: Upload to Google Play
+        uses: r0adkll/upload-google-play@v1.1.3
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.darkread.app
+          releaseFiles: '*.aab'
+          track: ${{ inputs.track }}
+          releaseName: ${{ inputs.release_name }}
+          status: ${{ inputs.status }}
+          whatsNewDirectory: distribution/whatsnew

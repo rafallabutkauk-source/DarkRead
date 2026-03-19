@@ -2,6 +2,8 @@
 
 Przejdź punkt po punkcie przed wysłaniem aplikacji do sklepu.
 
+**Automatyzacja (workflowy, API, konto usługi):** [GOOGLE_PLAY_PELNA_AUTOMATYZACJA.md](GOOGLE_PLAY_PELNA_AUTOMATYZACJA.md).
+
 ---
 
 ## 1. Konfiguracja projektu
@@ -25,7 +27,7 @@ Przejdź punkt po punkcie przed wysłaniem aplikacji do sklepu.
 | 2.3 | Splash | Obraz + kolor tła | `app.json` → splash |
 | 2.4 | Play Store: ikona 512×512 | Do uploadu w Play Console | Wyeksportuj z `icon.png` |
 | 2.5 | Feature Graphic 1024×500 | JPG/PNG w Play Console | `docs/STORE_LISTING.md` |
-| 2.6 | Screenshots (min. 2) | Telefon; zalecane 4–8 | Zrób z emulatora/urządzenia |
+| 2.6 | Screenshots (min. 2) | Telefon; zalecane 4–8 | Emulator lub urządzenie fizyczne |
 
 ---
 

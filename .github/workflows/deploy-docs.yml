@@ -1,6 +1,6 @@
-# Publikuje docs/public (polityka prywatności, regulamin) na GitHub Pages.
-# Po pushu na main: w Settings → Pages ustaw Source = branch gh-pages, folder / (root).
-# URL polityki: https://<OWNER>.github.io/<REPO>/privacy-policy.html
+# Publikuje docs/public (polityka, regulamin) na GitHub Pages.
+# Jednorazowo: Repo → Settings → Pages → Build and deployment → Source: GitHub Actions (nie „Deploy from branch”).
+# Po pushu na main workflow sam wgrywa artefakt — URL: https://<OWNER>.github.io/<REPO>/privacy-policy.html
 name: Deploy docs to GitHub Pages
 
 on:

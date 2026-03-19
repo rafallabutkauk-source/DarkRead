@@ -1,68 +1,192 @@
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import React, { useMemo } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import { useLanguage } from '../hooks/useLanguage';
-import { BottomNav } from '../components/BottomNav';
-import { colors, fontSizes, spacing } from '../constants/theme';
+import { useAppStore } from '../store/useAppStore';
+import { colors, fontSizes, spacing, borderRadius, TAB_BAR_OFFSET } from '../constants/theme';
 
-type Props = { onNav: (tab: string) => void };
+export function InsightsScreen() {
+  const navigation = useNavigation();
+  const { t } = useLanguage();
+  const goAbout = () =>
+    (navigation as unknown as { navigate: (n: string) => void }).navigate('About');
+  const analysisCount = useAppStore((s) => s.analysisCount);
+  const reports = useAppStore((s) => s.reports);
 
-export function InsightsScreen({ onNav }: Props) {
-  const { t, tStr } = useLanguage();
-  const weekStart = new Date();
-  weekStart.setDate(weekStart.getDate() - 7);
+  const weekRange = useMemo(() => {
+    const weekStart = new Date();
+    weekStart.setDate(weekStart.getDate() - 7);
+    return `${weekStart.toLocaleDateString()} – ${new Date().toLocaleDateString()}`;
+  }, []);
+
+  const tacticsDetected = reports.reduce((acc, r) => acc + (r.analysis?.tactics?.length ?? 0), 0);
+  const scoreDisplay = Math.min(99, 12 + analysisCount * 7 + tacticsDetected * 2);
 
   return (
-    <View style={styles.container}>
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-        <Text style={styles.weekHeader}>{weekStart.toLocaleDateString()} – {new Date().toLocaleDateString()}</Text>
-        <View style={styles.scoreCard}>
-          <View style={styles.scoreCircle}>
-            <Text style={styles.scoreValue}>42</Text>
+    <ScrollView
+      style={styles.root}
+      contentContainerStyle={styles.content}
+      showsVerticalScrollIndicator={false}
+    >
+      <View style={styles.header}>
+        <Text style={styles.title}>{t('insights')}</Text>
+        <Text style={styles.subtitle}>{t('insightsSub')}</Text>
+      </View>
+
+      <Text style={styles.weekRange}>{weekRange}</Text>
+
+      <View style={styles.scoreCard}>
+        <View style={styles.scoreRing}>
+          <Text style={styles.scoreValue}>{scoreDisplay}</Text>
+          <Text style={styles.scoreHint}>{t('awarenessLevel')}</Text>
+        </View>
+        <View style={styles.statsRow}>
+          <View style={styles.statBox}>
+            <Text style={styles.statValue}>{tacticsDetected || '—'}</Text>
+            <Text style={styles.statLabel}>{t('tacticsSection')}</Text>
           </View>
-          <View style={styles.statsRow}>
-            <View style={styles.statBox}><Text style={styles.statValue}>5</Text><Text style={styles.statLabel}>Tactics</Text></View>
-            <View style={styles.statBox}><Text style={styles.statValue}>2</Text><Text style={styles.statLabel}>People</Text></View>
-            <View style={styles.statBox}><Text style={styles.statValue}>3</Text><Text style={styles.statLabel}>Sessions</Text></View>
+          <View style={styles.statBox}>
+            <Text style={styles.statValue}>{reports.length || '—'}</Text>
+            <Text style={styles.statLabel}>{t('report')}</Text>
+          </View>
+          <View style={styles.statBox}>
+            <Text style={styles.statValue}>{analysisCount}</Text>
+            <Text style={styles.statLabel}>{t('analysesRun')}</Text>
           </View>
         </View>
-        <View style={styles.insightList}>
-          <View style={styles.insightItem}>
-            <Text style={styles.insightIcon}>◉</Text>
-            <Text style={styles.insightTitle}>Pattern detected</Text>
-            <Text style={styles.insightDesc}>Gaslighting appeared in 2 sessions</Text>
-          </View>
-          <View style={styles.insightItem}>
-            <Text style={styles.insightIcon}>◉</Text>
-            <Text style={styles.insightTitle}>Awareness growth</Text>
-            <Text style={styles.insightDesc}>+15% this week</Text>
+      </View>
+
+      <Text style={styles.sectionHeading}>{t('tacticOfTheDay')}</Text>
+      <View style={styles.insightList}>
+        <View style={styles.insightItem}>
+          <View style={styles.insightAccent} />
+          <View style={styles.insightBody}>
+            <Text style={styles.insightTitle}>{t('insightsWeekTitle')}</Text>
+            <Text style={styles.insightDesc}>
+              {analysisCount > 0 ? t('insightsActiveHint') : t('insightsEmptyHint')}
+            </Text>
           </View>
         </View>
-        <View style={styles.proBanner}>
-          <Text style={styles.proBannerText}>{t('unlockPro')}</Text>
-        </View>
-      </ScrollView>
-      <BottomNav active="insights" onSelect={onNav} t={tStr} />
-    </View>
+      </View>
+
+      <View style={styles.proBanner}>
+        <Text style={styles.proBannerTitle}>{t('unlockPro')}</Text>
+        <Text style={styles.proBannerText}>
+          {t('fullTranscription')} · {t('toneCharts')} · {t('defenceAdvice')}
+        </Text>
+      </View>
+
+      <TouchableOpacity style={styles.aboutRow} onPress={goAbout} activeOpacity={0.75}>
+        <Text style={styles.aboutLink}>{t('aboutLink')}</Text>
+      </TouchableOpacity>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.background },
-  scroll: { flex: 1 },
-  scrollContent: { padding: spacing.lg, paddingBottom: 100 },
-  weekHeader: { fontSize: fontSizes.small, color: colors.muted, marginBottom: spacing.lg },
-  scoreCard: { padding: spacing.lg, borderWidth: 1, borderColor: colors.border, borderRadius: 12, marginBottom: spacing.lg, alignItems: 'center' },
-  scoreCircle: { width: 80, height: 80, borderRadius: 40, borderWidth: 4, borderColor: colors.accent, justifyContent: 'center', alignItems: 'center' },
-  scoreValue: { fontSize: fontSizes.h1, color: colors.text },
-  statsRow: { flexDirection: 'row', marginTop: spacing.lg, gap: spacing.lg },
-  statBox: { flex: 1, padding: spacing.sm, alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.03)', borderRadius: 8 },
-  statValue: { fontSize: fontSizes.h3, color: colors.text },
-  statLabel: { fontSize: fontSizes.caption, color: colors.muted },
+  root: { flex: 1, backgroundColor: colors.background },
+  content: { paddingHorizontal: spacing.lg, paddingBottom: TAB_BAR_OFFSET + spacing.xl },
+  header: { marginBottom: spacing.sm },
+  title: {
+    fontSize: fontSizes.h2,
+    color: colors.text,
+    fontFamily: 'DMSerifDisplay_400Regular',
+    letterSpacing: -0.5,
+  },
+  subtitle: { fontSize: fontSizes.small, color: colors.textSecondary, marginTop: spacing.xs },
+  weekRange: { fontSize: fontSizes.caption, color: colors.muted, marginBottom: spacing.lg },
+  scoreCard: {
+    padding: spacing.lg,
+    borderRadius: borderRadius.card,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.cardBorder,
+    marginBottom: spacing.xl,
+    alignItems: 'center',
+  },
+  scoreRing: {
+    width: 112,
+    height: 112,
+    borderRadius: 56,
+    borderWidth: 3,
+    borderColor: colors.accent,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: colors.accentSoft,
+  },
+  scoreValue: {
+    fontSize: fontSizes.hero,
+    color: colors.text,
+    fontFamily: 'DMSerifDisplay_400Regular',
+  },
+  scoreHint: { fontSize: fontSizes.micro, color: colors.textSecondary, marginTop: 2 },
+  statsRow: { flexDirection: 'row', marginTop: spacing.lg, alignSelf: 'stretch', gap: spacing.sm },
+  statBox: {
+    flex: 1,
+    padding: spacing.md,
+    alignItems: 'center',
+    backgroundColor: colors.backgroundMuted,
+    borderRadius: borderRadius.sm,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  statValue: { fontSize: fontSizes.h3, color: colors.text, fontWeight: '700' },
+  statLabel: {
+    fontSize: fontSizes.micro,
+    color: colors.textSecondary,
+    marginTop: 4,
+    textAlign: 'center',
+  },
+  sectionHeading: {
+    fontSize: fontSizes.micro,
+    color: colors.textSecondary,
+    textTransform: 'uppercase',
+    letterSpacing: 0.6,
+    marginBottom: spacing.md,
+  },
   insightList: { marginBottom: spacing.lg },
-  insightItem: { flexDirection: 'row', alignItems: 'center', padding: spacing.md, borderWidth: 1, borderColor: colors.border, borderRadius: 8, marginBottom: spacing.sm },
-  insightIcon: { marginRight: spacing.sm },
-  insightTitle: { flex: 1, fontSize: fontSizes.body, color: colors.text },
-  insightDesc: { fontSize: fontSizes.small, color: colors.muted },
-  proBanner: { borderWidth: 2, borderColor: colors.gold, borderRadius: 12, padding: spacing.lg, alignItems: 'center' },
-  proBannerText: { fontSize: fontSizes.body, color: colors.gold },
+  insightItem: {
+    flexDirection: 'row',
+    padding: spacing.md,
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.card,
+    borderWidth: 1,
+    borderColor: colors.cardBorder,
+    overflow: 'hidden',
+  },
+  insightAccent: {
+    width: 4,
+    backgroundColor: colors.gold,
+    borderRadius: 2,
+    marginRight: spacing.md,
+  },
+  insightBody: { flex: 1 },
+  insightTitle: { fontSize: fontSizes.body, color: colors.text, fontWeight: '600' },
+  insightDesc: {
+    fontSize: fontSizes.small,
+    color: colors.textSecondary,
+    marginTop: spacing.xs,
+    lineHeight: 20,
+  },
+  proBanner: {
+    borderRadius: borderRadius.card,
+    padding: spacing.lg,
+    backgroundColor: colors.goldSoft,
+    borderWidth: 1,
+    borderColor: colors.gold,
+  },
+  proBannerTitle: {
+    fontSize: fontSizes.body,
+    color: colors.gold,
+    fontWeight: '700',
+    marginBottom: spacing.xs,
+  },
+  proBannerText: { fontSize: fontSizes.small, color: colors.textSecondary, lineHeight: 20 },
+  aboutRow: { alignItems: 'center', paddingVertical: spacing.md, marginTop: spacing.sm },
+  aboutLink: {
+    fontSize: fontSizes.small,
+    color: colors.accent,
+    fontWeight: '600',
+    textDecorationLine: 'underline',
+  },
 });

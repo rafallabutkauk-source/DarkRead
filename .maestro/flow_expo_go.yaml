@@ -1,0 +1,9 @@
+# Dark Read opened inside Expo Go — uruchom aplikację ręcznie, potem:
+# maestro test .maestro/flow_expo_go.yaml
+appId: host.exp.exponent
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      text: '.*Dark Read.*|.*Nagrywaj.*|.*Record.*'
+    timeout: 45000

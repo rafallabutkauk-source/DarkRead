@@ -1,6 +1,6 @@
-# Kroki w przeglądarce (Chrome – zalogowany GitHub i Google)
+# Kroki w przeglądarce (Chrome – sesja GitHub + Google)
 
-Zrób to w **swoim** Chrome, gdzie masz już zalogowany GitHub i Google Play Console.
+Sekwencja w Chrome z aktywną sesją GitHub i Google Play Console (panelowe kroki, nie automatyzowalne z repo).
 
 ---
 

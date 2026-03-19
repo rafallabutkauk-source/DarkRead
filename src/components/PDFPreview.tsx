@@ -14,7 +14,15 @@ export function PDFPreview({ title = 'Report' }: Props) {
 }
 
 const styles = StyleSheet.create({
-  box: { padding: spacing.lg, borderWidth: 1, borderColor: colors.border, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.03)', minHeight: 200, justifyContent: 'center' },
+  box: {
+    padding: spacing.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 12,
+    backgroundColor: 'rgba(255,255,255,0.03)',
+    minHeight: 200,
+    justifyContent: 'center',
+  },
   title: { fontSize: fontSizes.h3, color: colors.text },
   hint: { fontSize: fontSizes.small, color: colors.muted, marginTop: 8 },
 });

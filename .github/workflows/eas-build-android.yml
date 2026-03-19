@@ -1,0 +1,38 @@
+# Build AAB na serwerach Expo — bez eas login na PC.
+# Sekret: EXPO_TOKEN (https://expo.dev → konto → Access tokens)
+# W repo: commit `.eas/project.json` (raz: npx eas init)
+name: EAS Android (production AAB)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'android-*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Wymagany EXPO_TOKEN
+        run: |
+          test -n "${{ secrets.EXPO_TOKEN }}" || (echo "::error::Dodaj secret EXPO_TOKEN w Settings → Secrets → Actions" && exit 1)
+
+      - name: Wymagany .eas/project.json
+        run: |
+          test -f .eas/project.json || (echo "::error::Uruchom lokalnie: npx eas init && git add .eas/project.json && commit" && exit 1)
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm install -g eas-cli@latest
+
+      - name: Build Android AAB (EAS)
+        run: eas build --platform android --profile production --non-interactive --no-wait
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}

@@ -64,12 +64,39 @@ export const strings = {
     shared: 'Shared',
     tacticsSection: 'Tactics',
     timeline: 'Timeline',
-    disclaimerAnalysis: 'This analysis is indicative only and based on patterns described in psychological and communication research. It is not a diagnosis or professional advice. Always use your own judgment and seek qualified help when needed.',
-    disclaimerLearn: 'Tactics are based on patterns described in psychological and communication literature. For education and awareness only; not a substitute for professional advice.',
+    disclaimerAnalysis:
+      'This analysis is indicative only and based on patterns described in psychological and communication research. It is not a diagnosis or professional advice. Always use your own judgment and seek qualified help when needed.',
+    disclaimerLearn:
+      'Tactics are based on patterns described in psychological and communication literature. For education and awareness only; not a substitute for professional advice.',
     tacticsSourceNote: 'Based on patterns described in psychological and communication research.',
     legalNoticeTitle: 'Important notice',
-    legalNoticeBody: 'Dark Read is for education and awareness only. Analysis and content are indicative, not diagnostic or professional advice. We do not provide psychological, legal, or medical advice. You are responsible for your own decisions. By continuing you accept our Terms of Use and Privacy Policy.',
+    legalNoticeBody:
+      'Dark Read is for education and awareness only. Analysis and content are indicative, not diagnostic or professional advice. We do not provide psychological, legal, or medical advice. You are responsible for your own decisions. By continuing you accept our Terms of Use and Privacy Policy.',
     legalAccept: 'I understand and accept',
+    uploadTapTitle: 'Tap to add audio',
+    uploadTapHint: 'MP3, M4A, WAV, OGG or video with audio',
+    uploadWebDrag: 'In the browser you can also drag a file onto the area above.',
+    uploadQueue: 'Queue',
+    uploadAnalyseNote:
+      'Analysis starts with the first file in the queue. Add more files and run again to process each one.',
+    analysesRun: 'Analyses',
+    insightsWeekTitle: 'This week',
+    insightsEmptyHint: 'Record or upload audio to build your awareness stats over time.',
+    insightsActiveHint: 'Each analysis adds to your library and strengthens pattern recognition.',
+    onboardingLangSection: 'App language',
+    back: 'Back',
+    micPermission: 'Microphone access is required to record. Enable it in your device settings.',
+    exportFailed: 'Could not share the file. Try again.',
+    exportFormat: 'Format',
+    aboutTitle: 'About Dark Read',
+    aboutVersion: 'Version',
+    aboutBody:
+      'Voice and conversation analysis for education and awareness. Not a diagnosis or professional advice. Use your own judgment.',
+    aboutPrivacy: 'Privacy policy (browser)',
+    aboutTerms: 'Terms of use',
+    aboutSentryNote:
+      'In production, anonymous crash data may be sent if the app is built with crash reporting configured (Sentry DSN).',
+    aboutLink: 'About this app',
   },
   pl: {
     appName: 'Dark Read',
@@ -136,12 +163,41 @@ export const strings = {
     shared: 'Udostępniono',
     tacticsSection: 'Taktyki',
     timeline: 'Oś czasu',
-    disclaimerAnalysis: 'Analiza ma charakter wyłącznie orientacyjny i opiera się na wzorcach opisywanych w badaniach psychologicznych i komunikacyjnych. Nie stanowi diagnozy ani porady specjalistycznej. Zawsze kieruj się własnym osądem i w razie potrzeby skorzystaj z pomocy fachowca.',
-    disclaimerLearn: 'Taktyki oparte są na wzorcach opisywanych w literaturze psychologicznej i komunikacyjnej. Wyłącznie w celach edukacyjnych; nie zastępują porady specjalisty.',
-    tacticsSourceNote: 'Na podstawie wzorców opisywanych w badaniach psychologicznych i komunikacyjnych.',
+    disclaimerAnalysis:
+      'Analiza ma charakter wyłącznie orientacyjny i opiera się na wzorcach opisywanych w badaniach psychologicznych i komunikacyjnych. Nie stanowi diagnozy ani porady specjalistycznej. Zawsze kieruj się własnym osądem i w razie potrzeby skorzystaj z pomocy fachowca.',
+    disclaimerLearn:
+      'Taktyki oparte są na wzorcach opisywanych w literaturze psychologicznej i komunikacyjnej. Wyłącznie w celach edukacyjnych; nie zastępują porady specjalisty.',
+    tacticsSourceNote:
+      'Na podstawie wzorców opisywanych w badaniach psychologicznych i komunikacyjnych.',
     legalNoticeTitle: 'Ważna informacja',
-    legalNoticeBody: 'Dark Read służy wyłącznie edukacji i świadomości. Analiza i treści mają charakter orientacyjny, nie diagnostyczny ani poradniczy. Nie udzielamy porad psychologicznych, prawnych ani medycznych. Za swoje decyzje odpowiadasz Ty. Kontynuując, akceptujesz Regulamin i Politykę prywatności.',
+    legalNoticeBody:
+      'Dark Read służy wyłącznie edukacji i świadomości. Analiza i treści mają charakter orientacyjny, nie diagnostyczny ani poradniczy. Nie udzielamy porad psychologicznych, prawnych ani medycznych. Za swoje decyzje odpowiadasz Ty. Kontynuując, akceptujesz Regulamin i Politykę prywatności.',
     legalAccept: 'Rozumiem i akceptuję',
+    uploadTapTitle: 'Dotknij, by dodać audio',
+    uploadTapHint: 'MP3, M4A, WAV, OGG lub wideo z dźwiękiem',
+    uploadWebDrag: 'W przeglądarce możesz też przeciągnąć plik na pole powyżej.',
+    uploadQueue: 'Kolejka',
+    uploadAnalyseNote:
+      'Analiza uruchamia się dla pierwszego pliku na liście. Dodaj kolejne i uruchom ponownie, aby przetworzyć następne.',
+    analysesRun: 'Analiz',
+    insightsWeekTitle: 'Ten tydzień',
+    insightsEmptyHint: 'Nagraj lub wgraj audio, by zbierać statystyki świadomości.',
+    insightsActiveHint: 'Każda analiza buduje bibliotekę i wzorce rozpoznawania.',
+    onboardingLangSection: 'Język aplikacji',
+    back: 'Wstecz',
+    micPermission:
+      'Do nagrywania potrzebny jest dostęp do mikrofonu. Włącz go w ustawieniach urządzenia.',
+    exportFailed: 'Nie udało się udostępnić pliku. Spróbuj ponownie.',
+    exportFormat: 'Format',
+    aboutTitle: 'O Dark Read',
+    aboutVersion: 'Wersja',
+    aboutBody:
+      'Analiza głosu i rozmowy w celach edukacyjnych i świadomościowych. To nie diagnoza ani porada specjalistyczna. Kieruj się własnym osądem.',
+    aboutPrivacy: 'Polityka prywatności (przeglądarka)',
+    aboutTerms: 'Regulamin',
+    aboutSentryNote:
+      'W wersji produkcyjnej mogą być wysyłane anonimowe raporty awarii, jeśli build ma skonfigurowany mechanizm (Sentry DSN).',
+    aboutLink: 'O aplikacji',
   },
 };
 

@@ -1,6 +1,10 @@
 # Hostowanie polityki prywatności i regulaminu (pod Google Play)
 
-Play Console wymaga **publicznego URL** do polityki prywatności. Regulamin możesz podać w opisie lub na stronie.
+Play Console wymaga **publicznego URL** do polityki prywatności. Regulamin — link w opisie lub na tej samej stronie.
+
+**Szybki start:** `npm run host:prep` → wgrać cały folder **`docs/public`** (zawiera `index.html` + polityka + regulamin).
+
+**Pełny przewodnik testów + hosting:** [HUMAN_TESTING_GUIDE.md](./HUMAN_TESTING_GUIDE.md)
 
 ---
 
@@ -11,11 +15,10 @@ Jeśli projekt jest w repozytorium na GitHubie:
 1. **Wypchnij ten kod** (w tym folder `.github/workflows/deploy-docs.yml`) na branch `main`.
 2. W repozytorium: **Settings → Pages**. W sekcji **Build and deployment** ustaw:
    - **Source:** GitHub Actions.
-3. Przy każdym pushu na `main` workflow zbuduje dokumenty i opublikuje je na GitHub Pages. Przy pierwszym uruchomieniu możesz też wywołać workflow ręcznie: **Actions → Deploy docs to GitHub Pages → Run workflow**.
-4. **URL polityki prywatności** (podstaw w miejsce `OWNER` i `REPO`):
-   ```
-   https://OWNER.github.io/REPO/privacy-policy.html
-   ```
+3. Przy każdym pushu na `main` workflow buduje dokumenty i publikuje na GitHub Pages. Pierwsze uruchomienie: **Actions → Deploy docs to GitHub Pages → Run workflow**.
+4. **URL** (podstaw `OWNER` i `REPO`):
+   - Strona startowa: `https://OWNER.github.io/REPO/` lub `.../index.html`
+   - **Polityka (Play Console):** `https://OWNER.github.io/REPO/privacy-policy.html`
    Np. dla `github.com/jkowalski/DarkRead`:
    ```
    https://jkowalski.github.io/DarkRead/privacy-policy.html
@@ -46,11 +49,11 @@ Powstają pliki:
 2. Albo osobne repo, np. `twoja-nazwa.github.io`, i wrzuć do niego zawartość `docs/public/`.
 3. URL np. `https://twoja-nazwa.github.io/REPO/privacy-policy.html`.
 
-**Opcja B – Netlify / Vercel**
+**Opcja B – Netlify**
 
-1. Załóż projekt, podłącz repo.
-2. Katalog publikacji: `docs/public` (albo zbuduj w CI: `npm run build:docs` i ustaw output na `docs/public`).
-3. Po deployu URL np. `https://twoj-projekt.netlify.app/privacy-policy.html`.
+1. W root projektu jest **`netlify.toml`**: build `npm run build:docs`, publish `docs/public`.
+2. Netlify → Import repo **albo** **Deploy manually**: po `npm run host:prep` przeciągnij folder **`docs/public`**.
+3. URL np. `https://twoj-projekt.netlify.app/privacy-policy.html`.
 
 **Opcja C – Dowolny hosting**
 
@@ -61,7 +64,7 @@ Wgraj zawartość folderu `docs/public/` na swoją domenę (np. `https://twoja-d
 ## Krok 3: Wklej URL w Play Console
 
 - **Policy → Privacy policy:** wklej URL do **polityki prywatności** (obowiązkowo).
-- W opisie aplikacji lub na stronie możesz dodać link do regulaminu (terms-of-use.html).
+- W opisie aplikacji lub na stronie: link do regulaminu (`terms-of-use.html`).
 
 ## Kontakt (email / WWW)
 

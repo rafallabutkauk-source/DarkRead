@@ -39,7 +39,7 @@ check('assets exist', () => {
 
 check('docs for Play', () => {
   const docs = path.join(__dirname, '../docs');
-  ['PRIVACY_POLICY.md', 'TERMS_OF_USE.md', 'GOOGLE_PLAY_CHECKLIST.md', 'MANUAL_TEST_SCENARIOS.md', 'STORE_LISTING.md'].forEach(f => {
+  ['PRIVACY_POLICY.md', 'TERMS_OF_USE.md', 'GOOGLE_PLAY_CHECKLIST.md', 'MANUAL_TEST_SCENARIOS.md', 'STORE_LISTING.md', 'HUMAN_TESTING_GUIDE.md', 'TEST_RUN_RECORD.md'].forEach(f => {
     if (!fs.existsSync(path.join(docs, f))) throw new Error(f + ' missing');
   });
 });

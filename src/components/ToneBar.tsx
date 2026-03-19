@@ -20,7 +20,14 @@ export function ToneBar({ label, value }: Props) {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', marginBottom: spacing.sm },
   label: { width: 80, fontSize: fontSizes.caption, color: colors.muted },
-  track: { flex: 1, height: 6, backgroundColor: colors.border, borderRadius: 3, overflow: 'hidden', marginHorizontal: spacing.sm },
+  track: {
+    flex: 1,
+    height: 6,
+    backgroundColor: colors.border,
+    borderRadius: 3,
+    overflow: 'hidden',
+    marginHorizontal: spacing.sm,
+  },
   fill: { height: '100%', backgroundColor: colors.accent, borderRadius: 3 },
   value: { width: 36, fontSize: fontSizes.caption, color: colors.text, textAlign: 'right' },
 });
